@@ -665,8 +665,9 @@ h2.light em{color:var(--yellow)}
   position:relative;
   max-width:min(1010px,calc(100% - 96px));
   margin:-52px auto 0;z-index:5;
-  /* the hero block ends here, so it carries the gap to what follows */
-  padding:0 0 clamp(56px,7vw,92px);
+  /* the hero block ends here; the strip below adds its own top padding,
+     so this only needs to clear the feedback card */
+  padding:0 0 clamp(20px,2.4vw,32px);
 }
 .booking-card{
   background:var(--card);border-radius:29px;
@@ -926,7 +927,7 @@ h2.light em{color:var(--yellow)}
 .board-note a:hover{color:#35D07F}
 
 /* ── credibility strip ───────────────── */
-.strip{padding:clamp(26px,3vw,38px) 0 clamp(34px,4vw,50px)}
+.strip{padding:clamp(14px,1.6vw,22px) 0 clamp(30px,3.6vw,44px)}
 .strip-grid{
   display:grid;grid-template-columns:repeat(4,1fr);gap:0;
   background:linear-gradient(168deg,#FCFAF3,#F4EFE3);
@@ -989,8 +990,10 @@ h2.light em{color:var(--yellow)}
   border-radius:var(--radius);padding:20px;
   box-shadow:var(--shadow-sm);
 }
-/* the diagram flexes so the panel beside it sets the height */
-.net-map svg{flex:1;min-height:0;width:100%;height:auto;display:block}
+/* the stage is the flexible part; the SVG is taken out of flow inside it
+   so its aspect ratio can never drive the height of the grid row */
+.map-stage{position:relative;flex:1 1 0;min-height:240px}
+.map-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .map-grid path{stroke:rgba(16,32,26,.055);stroke-width:1;fill:none}
 
 .map-set .ml{
@@ -1481,8 +1484,8 @@ h2.light em{color:var(--yellow)}
 .station-search{position:relative;min-width:300px}
 .station-search input{
   width:100%;font-family:var(--font-body);font-size:.98rem;color:var(--ink);
-  background:var(--card);border:1.5px solid var(--line);border-radius:var(--btn-r);
-  padding:14px 22px 14px 46px;outline:none;transition:border-color .18s,box-shadow .18s;
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:15px 22px 15px 46px;outline:none;transition:border-color .18s,box-shadow .18s;
 }
 .station-search input:focus{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(18,138,70,.12)}
 .station-search input::placeholder{color:var(--ink-40)}
@@ -1549,22 +1552,30 @@ h2.light em{color:var(--yellow)}
 .updates{padding:20px 0 110px}
 .update-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .upd-card{
-  background:linear-gradient(168deg,#FCFAF3 0%,#F4EFE3 100%);
+  background:var(--card);
   border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:28px 26px 24px;position:relative;overflow:hidden;
+  padding:10px 10px 6px;position:relative;overflow:hidden;
   display:flex;flex-direction:column;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(11,61,46,.05);
+  box-shadow:0 1px 2px rgba(11,61,46,.05);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .25s;
 }
-.upd-card::after{
-  content:"";position:absolute;top:0;left:0;right:0;height:4px;
-  background:repeating-linear-gradient(90deg,rgba(16,32,26,.2) 0 2px,transparent 2px 9px);
+.upd-media{
+  position:relative;margin:0 0 4px;border-radius:calc(var(--radius) - 9px);
+  overflow:hidden;aspect-ratio:16/10;
 }
+.upd-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.upd-card:hover .upd-media img{transform:scale(1.05)}
+/* the status pill sits on the photograph, as in the reference */
+.upd-media .upd-tag{
+  position:absolute;left:12px;bottom:12px;
+  background:rgba(255,253,250,.94);backdrop-filter:blur(8px);
+  box-shadow:0 2px 8px rgba(4,20,13,.22);
+}
+.upd-body{padding:16px 14px 14px;display:flex;flex-direction:column;flex:1}
 .upd-card:hover{
-  transform:translateY(-5px);border-color:rgba(18,138,70,.32);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),var(--shadow-md);
+  transform:translateY(-5px);border-color:rgba(18,138,70,.3);
+  box-shadow:var(--shadow-md);
 }
-.upd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .upd-tag{
   display:inline-flex;align-items:center;gap:7px;
   font-family:var(--font-mono);font-size:.62rem;font-weight:600;
@@ -1573,11 +1584,14 @@ h2.light em{color:var(--yellow)}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
 }
 .upd-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.upd-new{background:rgba(18,138,70,.13);border:1px solid rgba(18,138,70,.34);color:var(--green-800)}
-.upd-works{background:rgba(214,154,30,.16);border:1px solid rgba(214,154,30,.42);color:#7A560B}
+.upd-new{border:1px solid rgba(18,138,70,.3);color:var(--green-800)}
+.upd-works{border:1px solid rgba(214,154,30,.4);color:#7A560B}
 .upd-works::before{animation:pulse 2s infinite}
-.upd-fleet{background:rgba(16,32,26,.07);border:1px solid rgba(16,32,26,.16);color:var(--ink-60)}
-.upd-head time{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;color:var(--ink-40)}
+.upd-fleet{border:1px solid rgba(16,32,26,.14);color:var(--ink-60)}
+.upd-body time{
+  display:block;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-40);margin-bottom:9px;
+}
 .upd-card h3{
   font-family:var(--font-display);font-weight:800;font-stretch:98%;
   font-size:1.14rem;letter-spacing:-.03em;line-height:1.26;margin-bottom:10px;
