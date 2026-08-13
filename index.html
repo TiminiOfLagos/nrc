@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=600">
+<link rel="stylesheet" href="css/styles.css?v=700">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
@@ -782,151 +782,109 @@
     <div class="section-head row-head">
       <div>
         <p class="sec-tag">Find a station</p>
-        <h2>42 stations, <em>one network</em></h2>
+        <h2>42 stations, one network</h2>
       </div>
-      <p class="section-sub">Four principal terminals anchor the intercity lines. Every stop on the network is listed below.</p>
+      <div class="station-search">
+        <input type="search" id="station-filter" placeholder="Search a station or city…" aria-label="Search stations">
+        <span class="ss-icon" aria-hidden="true">⌕</span>
+      </div>
     </div>
 
-    <div class="st-feat-grid">
-      <article class="st-feat">
-        <figure class="sf-media">
-          <img src="assets/station-dusk.jpg" alt="Mobolaji Johnson Station in Ebute Metta, Lagos, lit at dusk" loading="lazy">
-        </figure>
-        <div class="sf-body">
-          <span class="st-sign">LOS</span>
-          <h3>Mobolaji Johnson</h3>
-          <p>Ebute Metta, Lagos</p>
-          <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
-        </div>
-      </article>
-      <article class="st-feat">
-        <figure class="sf-media">
-          <img src="assets/trainset-sky.jpg" alt="A CDD5e trainset beside the terminal building at Idu" loading="lazy">
-        </figure>
-        <div class="sf-body">
-          <span class="st-sign">IDU</span>
-          <h3>Idu</h3>
-          <p>Abuja, FCT</p>
-          <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
-        </div>
-      </article>
-      <article class="st-feat">
-        <figure class="sf-media">
-          <img src="assets/platform-one.jpg" alt="A locomotive waiting at platform one, Rigasa" loading="lazy">
-        </figure>
-        <div class="sf-body">
-          <span class="st-sign">RIG</span>
-          <h3>Rigasa</h3>
-          <p>Kaduna</p>
-          <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
-        </div>
-      </article>
-      <article class="st-feat">
-        <figure class="sf-media">
-          <img src="assets/platform-welcome.jpg" alt="A train at the covered platform, Obafemi Awolowo station" loading="lazy">
-        </figure>
-        <div class="sf-body">
-          <span class="st-sign">IBA</span>
-          <h3>Obafemi Awolowo</h3>
-          <p>Ibadan, Oyo</p>
-          <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
-        </div>
-      </article>
+    <div class="station-tabs" role="tablist">
+      <button class="st-tab is-on" data-line="all" role="tab" aria-selected="true">All lines</button>
+      <button class="st-tab" data-line="lits" role="tab" aria-selected="false">Lagos–Ibadan</button>
+      <button class="st-tab" data-line="akts" role="tab" aria-selected="false">Abuja–Kaduna</button>
+      <button class="st-tab" data-line="wits" role="tab" aria-selected="false">Warri–Itakpe</button>
+      <button class="st-tab" data-line="pats" role="tab" aria-selected="false">PH–Aba</button>
     </div>
 
-    <div class="st-finder">
-      <div class="st-finder-head">
-        <h3>All stations</h3>
-        <div class="station-search">
-          <svg class="ss-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m13.6 13.6 3.4 3.4"/></svg>
-          <input type="search" id="station-filter" placeholder="Search a station or city…" aria-label="Search stations">
-        </div>
-      </div>
-
-      <div class="station-tabs" role="tablist">
-        <button class="st-tab is-on" data-line="all" role="tab" aria-selected="true">All lines</button>
-        <button class="st-tab" data-line="lits" role="tab" aria-selected="false">Lagos–Ibadan</button>
-        <button class="st-tab" data-line="akts" role="tab" aria-selected="false">Abuja–Kaduna</button>
-        <button class="st-tab" data-line="wits" role="tab" aria-selected="false">Warri–Itakpe</button>
-        <button class="st-tab" data-line="pats" role="tab" aria-selected="false">PH–Aba</button>
-      </div>
-
-      <div class="station-grid" id="station-grid">
+    <div class="station-grid" id="station-grid">
       <a class="st-card" href="#book" data-line="lits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">LOS</span>
-        <b>Mobolaji Johnson</b>
-        <span class="st-city">Ebute Metta, Lagos</span>
-        <span class="st-tags">Step-free · Parking · Lounge</span>
+        <h3>Mobolaji Johnson</h3>
+        <p>Ebute Metta, Lagos</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="lits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">AGE</span>
-        <b>Babatunde Fashola</b>
-        <span class="st-city">Agege, Lagos</span>
-        <span class="st-tags">Step-free · Parking</span>
+        <h3>Babatunde Fashola</h3>
+        <p>Agege, Lagos</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="lits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">ABK</span>
-        <b>Wole Soyinka</b>
-        <span class="st-city">Abeokuta, Ogun</span>
-        <span class="st-tags">Step-free · Parking</span>
+        <h3>Wole Soyinka</h3>
+        <p>Abeokuta, Ogun</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="lits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">IBA</span>
-        <b>Obafemi Awolowo</b>
-        <span class="st-city">Ibadan, Oyo</span>
-        <span class="st-tags">Step-free · Parking · Lounge</span>
+        <h3>Obafemi Awolowo</h3>
+        <p>Ibadan, Oyo</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="akts">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">IDU</span>
-        <b>Idu</b>
-        <span class="st-city">Abuja, FCT</span>
-        <span class="st-tags">Step-free · Parking · Lounge</span>
+        <h3>Idu</h3>
+        <p>Abuja, FCT</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="akts">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">KUB</span>
-        <b>Kubwa</b>
-        <span class="st-city">Abuja, FCT</span>
-        <span class="st-tags">Step-free · Parking</span>
+        <h3>Kubwa</h3>
+        <p>Abuja, FCT</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="akts">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">RIG</span>
-        <b>Rigasa</b>
-        <span class="st-city">Kaduna</span>
-        <span class="st-tags">Step-free · Parking · Lounge</span>
+        <h3>Rigasa</h3>
+        <p>Kaduna</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li><li>Lounge</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="wits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">ITK</span>
-        <b>Itakpe</b>
-        <span class="st-city">Okene, Kogi</span>
-        <span class="st-tags">Step-free · Parking</span>
+        <h3>Itakpe</h3>
+        <p>Okene, Kogi</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="wits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">AJA</span>
-        <b>Ajaokuta</b>
-        <span class="st-city">Ajaokuta, Kogi</span>
-        <span class="st-tags">Parking</span>
+        <h3>Ajaokuta</h3>
+        <p>Ajaokuta, Kogi</p>
+        <ul class="st-facts"><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="wits">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">WAR</span>
-        <b>Ujevwu</b>
-        <span class="st-city">Warri, Delta</span>
-        <span class="st-tags">Step-free · Parking</span>
+        <h3>Ujevwu</h3>
+        <p>Warri, Delta</p>
+        <ul class="st-facts"><li>Step-free access</li><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="pats">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">PHC</span>
-        <b>Port Harcourt</b>
-        <span class="st-city">Port Harcourt, Rivers</span>
-        <span class="st-tags">Parking</span>
+        <h3>Port Harcourt</h3>
+        <p>Port Harcourt, Rivers</p>
+        <ul class="st-facts"><li>Parking</li></ul>
       </a>
       <a class="st-card" href="#book" data-line="pats">
+        <span class="st-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7.4 6H14v6.6"/></svg></span>
         <span class="st-sign">ABA</span>
-        <b>Aba</b>
-        <span class="st-city">Aba, Abia</span>
-        <span class="st-tags">Parking</span>
+        <h3>Aba</h3>
+        <p>Aba, Abia</p>
+        <ul class="st-facts"><li>Parking</li></ul>
       </a>
-      </div>
-      <p class="station-empty" hidden>No stations match that search. Try a city such as “Lagos” or “Kaduna”.</p>
     </div>
+    <p class="station-empty" hidden>No stations match that search. Try a city name like “Lagos” or “Kaduna”.</p>
   </div>
 </section>
 
@@ -1241,6 +1199,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=600"></script>
+<script src="js/main.js?v=700"></script>
 </body>
 </html>
