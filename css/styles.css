@@ -1915,8 +1915,8 @@ h2.light em{color:var(--yellow)}
 }
 .footer-card{
   position:relative;
-  /* the page colour, so the block does not read as a separate panel */
-  background:var(--paper);
+  /* white, so the rounded corners of the block read against the page */
+  background:var(--card);
   padding:0 48px 26px;
 }
 /* the join is bitten out like a ticket perforation; the stack clips the
@@ -2121,7 +2121,7 @@ h2.light em{color:var(--yellow)}
   .pass-end b{font-size:1.8rem}
   .pass-grid{gap:13px 8px}
   .footer-stack{margin-inline:16px}
-  .footer-card{padding:30px 22px 22px}
+
 
   .hero-cred{margin-top:32px}
   .prog-summary{grid-template-columns:1fr 1fr;gap:26px 18px}
@@ -2136,7 +2136,7 @@ h2.light em{color:var(--yellow)}
   .fl-note{grid-row:span 1}
   .r-pair{font-size:1.16rem}
   .hero-inner{padding:110px 24px 260px}
-  .footer-card{padding:36px 26px 24px;margin-inline:16px}
+  .footer-card{padding:32px 22px 22px}
   .fc-cols{gap:36px}
   .station-grid{grid-template-columns:1fr}
   .station-search{min-width:0;width:100%}
