@@ -7,6 +7,17 @@
       "runtimeArgs": ["server.js"],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "agro-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/salam/OneDrive/Desktop/Agro",
+        "run",
+        "dev"
+      ],
+      "port": 3000
     }
   ]
 }
